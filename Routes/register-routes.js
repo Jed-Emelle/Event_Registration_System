@@ -2,21 +2,21 @@ const express = require('express');
 const isAdminUser = require('../Middleware/admin-middleware');
 const isUser = require('../Middleware/user-middleware');
 const {
-        getALlReg,
-        getMyReg,
-        makeReg,
-        updateReg,
-        deleteReg
+    getAllRegistrations,
+    getMyRegistrations,
+    registerForEvent,
+    updateRegistration,
+    deleteRegistration
     } = require('../controllers/register-controller')
 
 const router = express.Router();
 
 // routes here
-router.get('/get',isAdminUser, getALlReg) //done
-router.get('/getUser',isUser, getMyReg) //done
-router.post('/register/:id',isUser, makeReg) //done
-router.patch('/update/:id/status',isUser, updateReg) //done
-router.delete('/delete/:id', isAdminUser, deleteReg) //done
+router.get('/get',isAdminUser, getAllRegistrations);
+router.get('/getMy',isUser, getMyRegistrations);
+router.post('/registerEvent/:id',isUser, registerForEvent);
+router.patch('/update/:id/status',isUser, updateRegistration);
+router.delete('/delete/:id', isAdminUser, deleteRegistration);
 
 
 module.exports = router;

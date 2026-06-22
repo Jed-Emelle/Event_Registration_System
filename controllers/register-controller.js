@@ -3,8 +3,8 @@ const Event = require('../Models/event');
 const express = require('express')
 
 
-// get all registrations (Organizer)
-const getALlReg = async(req, res) => {
+// An organizer can only get the events he created
+const getAllRegistrations = async(req, res) => {
     try{
         const allReg = await Registration.find({});
 
@@ -29,8 +29,7 @@ const getALlReg = async(req, res) => {
     }
 }
 
-// get user single registration
-const getMyReg = async(req, res) => {
+const getMyRegistrations = async(req, res) => {
     try{
         const userID = req.userInfo.userId;
         const allUserReg = await Registration.find({user: userID}).populate("event","name date time location")
@@ -56,8 +55,7 @@ const getMyReg = async(req, res) => {
     }
 }
 
-// register for an event
-const makeReg = async(req, res) => {
+const registerForEvent = async(req, res) => {
     try{
         const eventID = req.params.id;
         const userID = req.userInfo.userId;
@@ -101,7 +99,7 @@ const makeReg = async(req, res) => {
 }
 
 // user update registration. This takes the registration ID, not the event ID
-const updateReg = async(req, res) => {
+const updateRegistration = async(req, res) => {
     try{
         const { status } = req.body;
         const id = req.params.id;
@@ -142,8 +140,8 @@ const updateReg = async(req, res) => {
     }
 }
 
-// delete registration (organizer). This takes the registration ID, not the evnt ID
-const deleteReg = async(req, res) => {
+// Only the organizer that created an event can delete it. This takes the registration ID, not the evnt ID
+const deleteRegistration = async(req, res) => {
     try{
         const id = req.params.id;
         const userId = req.userInfo.userId;
@@ -181,9 +179,9 @@ const deleteReg = async(req, res) => {
 
 
 module.exports = {
-    getALlReg,
-    getMyReg,
-    makeReg,
-    updateReg,
-    deleteReg
+    getAllRegistrations,
+    getMyRegistrations,
+    registerForEvent,
+    updateRegistration,
+    deleteRegistration
 }

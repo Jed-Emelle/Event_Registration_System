@@ -5,11 +5,10 @@ const Event = require('../Models/event')
 
 // create an event only as an Organizer
 const createEvent = async(req, res) => {
-
-    // extract details from form field
         try{    
             const { name, date, time, description, location, organizer } = req.body;
 
+            //check if such event with exact name exists already
             const existingEvent = await Event.findOne({ name: req.body.name });
 
             if(existingEvent){
@@ -78,7 +77,7 @@ const getAllEvents = async(req, res) => {
     }
 }
 
-// get single event
+// get single event with Id
 const getSingleEvent = async(req, res) => {
     try{
 
@@ -107,7 +106,7 @@ const getSingleEvent = async(req, res) => {
     }
 }
 
-// update event
+// update event by Id
 const updateEvent = async(req, res) => {
     try{
         const { name, date, time, description, location } = req.body;
@@ -154,7 +153,7 @@ const updateEvent = async(req, res) => {
     }
 }
 
-// delete event
+// delete event by Id
 const deleteEvent = async(req, res) => {
     try{
         const id = req.params.id;
